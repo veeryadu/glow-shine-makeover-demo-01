@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow & Shine | 3D Luxury Makeover</title>
+<meta name="theme-color" content="#080706">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--black:#080706;
+--gold:#d6b36a;
+--light:#f5dfaa;
+--white:#fff9ef;
+--gray:#aaa096;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--black);
+color:var(--white);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.gold{color:var(--gold)}
+.container{width:90%;max-width:1250px;margin:auto}
+.serif{font-family:'Playfair Display',serif}
+
+/* NAVIGATION */
+header{
+position:fixed;top:0;width:100%;z-index:100;
+background:rgba(8,7,6,.82);
+backdrop-filter:blur(15px);
+border-bottom:1px solid #d6b36a30;
+}
+.nav{
+height:78px;display:flex;
+align-items:center;justify-content:space-between;
+}
+.logo{
+font:25px 'Playfair Display';
+color:var(--light);
+letter-spacing:2px;
+}
+.logo small{
+display:block;font:9px 'DM Sans';
+letter-spacing:6px;color:var(--gold);
+}
+nav{display:flex;gap:30px;font-size:13px}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:var(--gold);border:1px solid var(--gold);padding:8px}
+
+/* HERO */
+.hero{
+min-height:100vh;
+padding:130px 0 75px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:45px;
+}
+.label{
+color:var(--gold);
+letter-spacing:5px;
+font-size:11px;
+text-transform:uppercase;
+}
+.hero h1{
+font:clamp(48px,7vw,88px)/1.08 'Playfair Display';
+margin:25px 0;
+}
+.hero h1 span{
+color:var(--gold);
+font-style:italic;
+}
+.hero p{
+color:var(--gray);
+line-height:1.9;
+max-width:490px;
+font-size:15px;
+}
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:16px 25px;
+background:linear-gradient(120deg,#f4dfac,#b78a3e);
+color:#15100a;
+font-weight:700;
+font-size:12px;
+letter-spacing:1px;
+transition:.4s;
+}
+.btn:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 15px 35px #d6b36a40}
+
+/* 3D PHOTO SLIDER */
+.scene{
+height:570px;
+display:flex;
+justify-content:center;
+align-items:center;
+perspective:1200px;
+}
+.slider{
+width:390px;
+height:510px;
+position:relative;
+transform-style:preserve-3d;
+transform:rotateY(-9deg) rotateX(3deg);
+transition:transform .5s;
+}
+.slide{
+position:absolute;
+inset:0;
+opacity:0;
+transform:translateX(80px) rotateY(-20deg) scale(.9);
+transition:opacity 1s,transform 1.2s;
+overflow:hidden;
+border:1px solid var(--gold);
+box-shadow:0 25px 70px #000;
+}
+.slide.active{
+opacity:1;
+transform:translateX(0) rotateY(0) scale(1);
+z-index:2;
+}
+.slide img{
+width:100%;height:100%;object-fit:cover;
+}
+.slide::after{
+content:"";
+position:absolute;inset:0;
+background:linear-gradient(0deg,#080706a8,transparent 55%);
+}
+.slide-caption{
+position:absolute;bottom:28px;left:25px;z-index:3;
+font:25px 'Playfair Display';
+color:var(--light);
+}
+.slide-count{
+position:absolute;right:20px;top:20px;z-index:4;
+color:var(--gold);font-size:12px;
+letter-spacing:3px;
+}
+.scene:before{
+content:"";
+position:absolute;
+width:350px;height:450px;
+border:1px solid #d6b36a45;
+transform:translate(30px,30px);
+}
+.slider-dots{
+position:absolute;bottom:-32px;
+display:flex;gap:10px;
+}
+.dot{
+width:22px;height:3px;
+background:#62543b;border:0;
+cursor:pointer;
+}
+.dot.active{background:var(--gold);width:40px}
+
+/* MOVING GOLD STRIP */
+.marquee{
+padding:24px 0;
+background:#17120c;
+border-block:1px solid #d6b36a40;
+overflow:hidden;
+}
+.marquee-track{
+display:flex;
+width:max-content;
+animation:marquee 25s linear infinite;
+}
+.marquee span{
+font:22px 'Playfair Display';
+color:var(--gold);
+padding:0 45px;
+}
+@keyframes marquee{
+to{transform:translateX(-50%)}
+}
+
+/* SECTION */
+section{padding:100px 0}
+.heading{text-align:center;margin-bottom:55px}
+.heading h2{
+font:clamp(36px,5vw,60px) 'Playfair Display';
+margin:17px 0;
+}
+.heading p{color:var(--gray);line-height:1.8}
+
+/* 3D SERVICES */
+.services{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+.service{
+min-height:250px;
+padding:35px;
+background:linear-gradient(145deg,#201a12,#100d09);
+border:1px solid #d6b36a30;
+transform-style:preserve-3d;
+transition:.5s;
+}
+.service:hover{
+transform:perspective(800px) rotateX(7deg) rotateY(-7deg) translateY(-10px);
+border-color:var(--gold);
+box-shadow:0 20px 50px #000;
+}
+.service .number{color:var(--gold);font-size:12px;letter-spacing:3px}
+.service h3{
+font:27px 'Playfair Display';
+margin:25px 0 15px;
+}
+.service p{color:var(--gray);font-size:13px;line-height:1.8}
+
+/* ABOUT */
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:65px;
+}
+.about-photo{
+height:510px;
+overflow:hidden;
+border:1px solid var(--gold);
+transform:perspective(1000px) rotateY(7deg);
+box-shadow:20px 20px 0 #d6b36a20;
+}
+.about-photo img{
+width:100%;height:100%;object-fit:cover;
+transition:transform 1s;
+}
+.about-photo:hover img{transform:scale(1.1)}
+.about h2{font:52px 'Playfair Display';margin:20px 0}
+.about p{color:var(--gray);line-height:1.9;margin-bottom:15px}
+
+/* 3D MOVING PHOTO GALLERY */
+.gallery-section{background:#100d09;overflow:hidden}
+.gallery-window{
+overflow:hidden;
+padding:35px 0 55px;
+perspective:1000px;
+}
+.gallery-track{
+display:flex;
+width:max-content;
+gap:22px;
+animation:galleryMove 35s linear infinite;
+}
+.gallery-track:hover{animation-play-state:paused}
+.gallery-card{
+width:280px;
+height:380px;
+position:relative;
+overflow:hidden;
+border:1px solid #d6b36a75;
+transform:rotateY(-8deg);
+transition:.5s;
+}
+.gallery-card:hover{
+transform:rotateY(0) translateY(-15px) scale(1.04);
+z-index:3;
+}
+.gallery-card img{
+width:100%;height:100%;
+object-fit:cover;
+transition:1s;
+}
+.gallery-card:hover img{transform:scale(1.13)}
+.gallery-card:after{
+content:"";
+position:absolute;inset:0;
+background:linear-gradient(transparent 55%,#000b);
+}
+.gallery-card span{
+position:absolute;bottom:20px;left:20px;
+z-index:2;font:22px 'Playfair Display';
+color:var(--light);
+}
+@keyframes galleryMove{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* BOOKING */
+.booking{
+background:linear-gradient(120deg,#251b0e,#0a0806);
+border-block:1px solid #d6b36a40;
+text-align:center;
+}
+.booking h2{
+font:clamp(35px,5vw,60px) 'Playfair Display';
+margin:20px 0;
+}
+.booking p{color:var(--gray);line-height:1.8}
+
+/* CONTACT */
+.contact-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.contact-card{
+padding:35px;
+background:#15110c;
+border:1px solid #d6b36a40;
+}
+.contact-card h3{font:30px 'Playfair Display';margin-bottom:25px}
+.contact-card p{
+color:var(--gray);
+padding:15px 0;
+border-bottom:1px solid #d6b36a25;
+line-height:1.7;
+}
+iframe{width:100%;height:100%;min-height:350px;border:0}
+
+/* FOOTER */
+footer{
+padding:30px 0;
+border-top:1px solid #d6b36a30;
+color:var(--gray);
+font-size:12px;
+text-align:center;
+}
+.whatsapp{
+position:fixed;bottom:22px;right:20px;
+z-index:200;background:#169d57;
+color:white;padding:15px 20px;
+border-radius:50px;font-weight:700;
+box-shadow:0 8px 25px #0008;
+}
+
+/* SCROLL REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(45px);
+transition:opacity 1s,transform 1s;
+}
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:850px){
+.hero,.about{grid-template-columns:1fr}
+.hero{padding-top:125px}
+.scene{height:490px}
+.slider{width:310px;height:430px}
+.services{grid-template-columns:1fr 1fr}
+.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+nav{
+display:none;position:absolute;
+top:78px;left:0;width:100%;
+background:#100d09;padding:25px;
+flex-direction:column;
+}
+nav.open{display:flex}
+.menu{display:block}
+.hero h1{font-size:55px}
+.scene{height:440px}
+.slider{width:275px;height:385px}
+.services{grid-template-columns:1fr}
+.gallery-card{width:230px;height:320px}
+.about h2{font-size:42px}
+section{padding:75px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">
+GLOW & SHINE
+<small>MAKEOVER STUDIO</small>
+</a>
+<nav id="navigation">
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#about">ABOUT</a>
+<a href="#gallery">GALLERY</a>
+<a href="#contact">CONTACT</a>
+</nav>
+<button class="menu" onclick="document.getElementById('navigation').classList.toggle('open')">☰</button>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="container hero" id="home">
+<div class="reveal">
+<div class="label">✦ The Art of Luxury Beauty</div>
+<h1>Discover Your<br><span>Royal Glow.</span></h1>
+<p>
+Beauty is not just about looking beautiful.
+It's about feeling extraordinary.
+Experience elegant bridal makeup, glamorous party looks,
+hair styling and personalised beauty care.
+</p>
+<a class="btn" href="https://wa.me/918791934929?text=Hello%20Glow%20%26%20Shine%2C%20I%20want%20to%20book%20an%20appointment.">
+BOOK YOUR EXPERIENCE ↗
+</a>
+</div>
+
+<div class="scene">
+<div class="slider" id="slider">
+
+<div class="slide active">
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=90">
+<div class="slide-count">01 / 04</div>
+<div class="slide-caption">The Royal Look</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=90">
+<div class="slide-count">02 / 04</div>
+<div class="slide-caption">Beauty & Elegance</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=90">
+<div class="slide-count">03 / 04</div>
+<div class="slide-caption">Pure Confidence</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=90">
+<div class="slide-count">04 / 04</div>
+<div class="slide-caption">Simply Beautiful</div>
+</div>
+
+</div>
+<div class="slider-dots" id="dots">
+<button class="dot active"></button>
+<button class="dot"></button>
+<button class="dot"></button>
+<button class="dot"></button>
+</div>
+</div>
+</section>
+
+<!-- MOVING TEXT -->
+<div class="marquee">
+<div class="marquee-track">
+<span>✦ BRIDAL BEAUTY</span>
+<span>✦ ROYAL MAKEOVER</span>
+<span>✦ HAIR STYLING</span>
+<span>✦ PARTY GLAM</span>
+<span>✦ SKIN CARE</span>
+<span>✦ BRIDAL BEAUTY</span>
+<span>✦ ROYAL MAKEOVER</span>
+<span>✦ HAIR STYLING</span>
+<span>✦ PARTY GLAM</span>
+<span>✦ SKIN CARE</span>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+<div class="heading reveal">
+<div class="label">Our Signature Services</div>
+<h2>Luxury in Every <span class="gold">Detail.</span></h2>
+<p>Discover beauty services designed around your personality.</p>
+</div>
+
+<div class="services">
+<div class="service reveal">
+<div class="number">01 / BRIDAL</div>
+<h3>Bridal Makeup</h3>
+<p>Make your special day unforgettable with a beautiful personalised bridal look.</p>
+</div>
+<div class="service reveal">
+<div class="number">02 / CELEBRATION</div>
+<h3>Party Makeup</h3>
+<p>Elegant party, engagement and festive looks for your special moments.</p>
+</div>
+<div class="service reveal">
+<div class="number">03 / HAIR</div>
+<h3>Hair Styling</h3>
+<p>Beautiful hairstyles, hair treatments and styling for every occasion.</p>
+</div>
+<div class="service reveal">
+<div class="number">04 / SKIN</div>
+<h3>Facials & Skin Care</h3>
+<p>Personalised beauty treatments and relaxing skin care experiences.</p>
+</div>
+<div class="service reveal">
+<div class="number">05 / GROOMING</div>
+<h3>Haircuts & Colour</h3>
+<p>Refresh your style with haircuts, highlights and hair colouring.</p>
+</div>
+<div class="service reveal">
+<div class="number">06 / PERSONAL</div>
+<h3>Custom Makeover</h3>
+<p>Share your dream look and plan a personalised makeover with us.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about">
+<div class="about-photo reveal">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90" alt="Beauty and fashion portrait">
+</div>
+<div class="reveal">
+<div class="label">The Glow & Shine Experience</div>
+<h2>Your Beauty.<br><span class="gold">Your Identity.</span></h2>
+<p>
+At Glow & Shine Makeover, we believe every person has a unique beauty.
+Our goal is to help you express it through elegant makeup,
+hair styling and beauty care.
+</p>
+<p>
+Whether it's your wedding, a special celebration or a fresh new look,
+let's create something beautiful together.
+</p>
+<a class="btn" href="https://wa.me/918791934929">DISCOVER YOUR LOOK ↗</a>
+</div>
+</div>
+</section>
+
+<!-- MOVING 3D GALLERY -->
+<section class="gallery-section" id="gallery">
+<div class="container">
+<div class="heading reveal">
+<div class="label">The Beauty Collection</div>
+<h2>Moments of <span class="gold">Elegance.</span></h2>
+<p>Explore our beauty-inspired visual collection.</p>
+</div>
+</div>
+
+<div class="gallery-window">
+<div class="gallery-track">
+
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=85">
+<span>Beauty Looks</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85">
+<span>Makeup Art</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=85">
+<span>Glamour</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85">
+<span>Style</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85">
+<span>Beauty Care</span>
+</div>
+
+<!-- Duplicate cards for seamless movement -->
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=85">
+<span>Beauty Looks</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=85">
+<span>Makeup Art</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=85">
+<span>Glamour</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85">
+<span>Style</span>
+</div>
+<div class="gallery-card">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85">
+<span>Beauty Care</span>
+</div>
+
+</div>
+</div>
+<p style="text-align:center;color:#aaa096;font-size:11px">
+Sample beauty images. Replace with original salon work photos.
+</p>
+</section>
+
+<!-- BOOKING -->
+<section class="booking">
+<div class="container reveal">
+<div class="label">Your Special Moment Starts Here</div>
+<h2>Ready to <span class="gold">Shine?</span></h2>
+<p>Let's create a look that makes you feel beautiful and confident.</p>
+<a class="btn" href="https://wa.me/918791934929?text=Hello%20Glow%20%26%20Shine%20Makeover%2C%20I%20want%20to%20book.">
+BOOK ON WHATSAPP ↗
+</a>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="heading reveal">
+<div class="label">Come Visit Us</div>
+<h2>Let's Create <span class="gold">Your Glow.</span></h2>
+</div>
+
+<div class="contact-grid">
+<div class="contact-card reveal">
+<h3>Glow & Shine Makeover</h3>
+<p><b class="gold">LOCATION</b><br>Near District Hospital, Shyam Nagar, Etah, Uttar Pradesh 207001</p>
+<p><b class="gold">WHATSAPP</b><br>+91 87919 34929</p>
+<p><b class="gold">OPENING HOURS</b><br>Daily · 10 AM – 9 PM</p>
+<a class="btn" href="https://wa.me/918791934929">CONTACT US ↗</a>
+<a class="btn" href="https://maps.app.goo.gl/YvJzSNYkxiJ3gfC1A">DIRECTIONS ↗</a>
+</div>
+
+<div class="contact-card reveal" style="padding:0;overflow:hidden">
+<iframe title="Google Maps" loading="lazy"
+src="https://www.google.com/maps?q=Glow%20and%20Shine%20Makeover%2C%20Etah&output=embed">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+© <span id="year"></span> Glow & Shine Makeover. All Rights Reserved.
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918791934929?text=Hello%20Glow%20%26%20Shine%20Makeover">☏ WhatsApp</a>
+
+<script>
+/* AUTO PHOTO SLIDER */
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+let current=0;
+let timer;
+
+function showSlide(index){
+current=index;
+slides.forEach((slide,i)=>{
+slide.classList.toggle('active',i===index);
+});
+dots.forEach((dot,i)=>{
+dot.classList.toggle('active',i===index);
+});
+}
+
+function nextSlide(){
+showSlide((current+1)%slides.length);
+}
+
+function startSlider(){
+clearInterval(timer);
+timer=setInterval(nextSlide,3500);
+}
+
+dots.forEach((dot,i)=>{
+dot.addEventListener('click',()=>{
+showSlide(i);
+startSlider();
+});
+});
+startSlider();
+
+/* 3D MOUSE MOVEMENT */
+const slider=document.getElementById('slider');
+
+slider.addEventListener('mousemove',(e)=>{
+if(window.innerWidth<700)return;
+const rect=slider.getBoundingClientRect();
+const x=(e.clientX-rect.left)/rect.width-.5;
+const y=(e.clientY-rect.top)/rect.height-.5;
+slider.style.transform=
+`rotateY(${x*18-5}deg) rotateX(${-y*12}deg)`;
+});
+
+slider.addEventListener('mouseleave',()=>{
+slider.style.transform='rotateY(-9deg) rotateX(3deg)';
+});
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
+
+/* YEAR */
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* MOBILE MENU */
+document.querySelectorAll('#navigation a').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('navigation').classList.remove('open');
+});
+});
+</script>
+
+</body>
+</html>
